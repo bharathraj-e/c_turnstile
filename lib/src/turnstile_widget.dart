@@ -119,6 +119,7 @@ class _TurnstileWidgetState extends State<TurnstileWidget> {
         _host?.dispose();
         _host = null;
         _contentHeight = null;
+        _controller._waitForView();
       }
       WidgetsBinding.instance.addPostFrameCallback(
         (_) => _scriptReady ? _render() : _loadScript(),
@@ -199,7 +200,7 @@ class _TurnstileWidgetState extends State<TurnstileWidget> {
       _onError(error);
       return;
     }
-    if (_controller._state == this && _controller._executeWhenReady) {
+    if (manual && _controller._state == this && _controller._shouldExecute) {
       _controller.execute();
     }
   }

@@ -354,6 +354,56 @@ void main() {
       expect(await token, 'token');
     });
 
+    for (final size in TurnstileSize.values) {
+      testWidgets('getToken survives a change to size ${size.name}',
+          (tester) async {
+        TurnstileOptions options(String action, TurnstileSize size) =>
+            TurnstileOptions(
+              action: action,
+              size: size,
+              execution: TurnstileExecution.execute,
+            );
+        await show(tester, options('a', TurnstileSize.normal));
+        final before = controller.getToken();
+        await tester.pumpWidget(app([
+          TurnstileWidget(
+            siteKey: 'key',
+            options: options('b', size),
+            controller: controller,
+          ),
+        ]));
+        final after = controller.getToken();
+        await pumpUntil(tester, () => fake.widgets.length == 2);
+        expect(fake.calls, [
+          'execute widget-0',
+          'remove widget-0',
+          'execute widget-1',
+        ]);
+        fake.widgets.last.send('callback', 'token');
+        expect(await before, 'token');
+        expect(await after, 'token');
+      });
+    }
+
+    testWidgets('waits for the new view after a size change', (tester) async {
+      await show(tester, manual);
+      expect(controller.status, TurnstileStatus.idle);
+      await tester.pumpWidget(app([
+        TurnstileWidget(
+          siteKey: 'key',
+          options: const TurnstileOptions(
+            size: TurnstileSize.flexible,
+            execution: TurnstileExecution.execute,
+          ),
+          controller: controller,
+        ),
+      ]));
+      final token = controller.getToken();
+      await pumpUntil(tester, () => fake.calls.contains('execute widget-1'));
+      fake.widgets.last.send('callback', 'token');
+      expect(await token, 'token');
+    });
+
     testWidgets('getToken survives errors that Turnstile retries',
         (tester) async {
       final widget = await show(tester);

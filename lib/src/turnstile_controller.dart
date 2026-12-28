@@ -164,6 +164,18 @@ class TurnstileController extends ChangeNotifier {
     );
   }
 
+  /// Whether a challenge was requested before the widget was rendered, or before
+  /// it was rendered again with other options.
+  bool get _shouldExecute => _executeWhenReady || _pending != null;
+
+  /// Does not notify listeners, because this runs during a build. They hear
+  /// about it when the new view is rendered.
+  void _waitForView() {
+    _status = TurnstileStatus.loading;
+    _token = null;
+    _error = null;
+  }
+
   void _update(
     TurnstileStatus status, {
     String? token,
