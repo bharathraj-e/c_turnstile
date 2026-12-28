@@ -14,6 +14,8 @@
 
 ## Setup
 
+Requires Flutter 3.27 or newer.
+
 1. Create a widget in the [Cloudflare dashboard](https://dash.cloudflare.com/?to=/:account/turnstile) and add your hostnames, including `localhost` for development.
 2. Add the package:
 
@@ -101,7 +103,7 @@ A token proves nothing until your server has checked it with the [Siteverify API
 - **Theme:** `TurnstileTheme.auto` follows the browser, not your app. To match your app, pass `light` or `dark` based on `Theme.of(context).brightness`.
 - **Content Security Policy:** allow `https://challenges.cloudflare.com` in `script-src` and `frame-src`. If you use nonces, call `Turnstile.load(nonce: ...)` before showing a widget.
 - **Apps that also target mobile or desktop:** the package compiles there. Check `Turnstile.isSupported` before using it.
-- **Faster first challenge:** call `Turnstile.load()` in `main()`.
+- **Faster first challenge:** call `Turnstile.load().ignore()` in `main()`. If loading fails there, the widget tries again and reports the error.
 
 ## Testing
 
