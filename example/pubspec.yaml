@@ -4,13 +4,14 @@ publish_to: none
 version: 1.0.0
 
 environment:
-  sdk: ^3.6.0
+  sdk: ^3.13.0
 
 dependencies:
   c_turnstile:
     path: ../
   flutter:
     sdk: flutter
+  material_ui: ^1.14.0
 
 dev_dependencies:
   flutter_lints: ^5.0.0

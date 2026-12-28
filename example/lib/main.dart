@@ -1,5 +1,5 @@
 import 'package:c_turnstile/c_turnstile.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() => runApp(const ExampleApp());
 
@@ -17,10 +17,10 @@ class ExampleApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => MaterialApp(
-        title: 'c_turnstile',
-        theme: ThemeData(colorSchemeSeed: Colors.orange),
-        home: const ExamplePage(),
-      );
+    title: 'c_turnstile',
+    theme: ThemeData(colorSchemeSeed: Colors.orange),
+    home: const ExamplePage(),
+  );
 }
 
 class ExamplePage extends StatefulWidget {
