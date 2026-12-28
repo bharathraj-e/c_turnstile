@@ -1,0 +1,29 @@
+name: c_turnstile
+description: Cloudflare Turnstile for Flutter Web. Widget and headless modes, typed options and errors, WASM ready, and no WebView dependency.
+version: 0.1.0
+homepage: https://github.com/bharathraj-e/c_turnstile
+repository: https://github.com/bharathraj-e/c_turnstile
+issue_tracker: https://github.com/bharathraj-e/c_turnstile/issues
+topics:
+  - turnstile
+  - cloudflare
+  - captcha
+  - bot-protection
+  - web
+
+environment:
+  sdk: ^3.6.0
+  flutter: ">=3.27.0"
+
+platforms:
+  web:
+
+dependencies:
+  flutter:
+    sdk: flutter
+  web: ^1.1.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
